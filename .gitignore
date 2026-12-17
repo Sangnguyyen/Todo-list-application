@@ -1,0 +1,27 @@
+# Compiled Executables & Object Files
+*.exe
+*.out
+*.app
+*.o
+*.obj
+*.dll
+*.so
+*.dylib
+
+# Build & Output Folders
+build/
+bin/
+obj/
+out/
+Debug/
+Release/
+
+# VS Code Local Configuration
+.vscode/
+
+# macOS System Files
+.DS_Store
+
+# Windows System Files
+Thumbs.db
+desktop.ini
