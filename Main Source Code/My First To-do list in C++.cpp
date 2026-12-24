@@ -7,6 +7,7 @@
 struct Task
 {
     std::string name;
+    int priority;
     bool done = false;
 };
 
@@ -43,40 +44,53 @@ bool tryParseInt(const std::string &str, int &outNumber)
         size_t pos = 0;
         int temp = std::stoi(str, &pos);
 
-        // Check that the ENTIRE string was a number (rejects "123abc")
         if (pos != str.length())
         {
             return false;
         }
 
-        outNumber = temp; // Save the converted integer
+        outNumber = temp;
         return true;
     }
     catch (const std::exception &)
     {
-        return false; // Catches both invalid_argument and out_of_range
+        return false;
     }
 }
 
 void add_task()
 {
-    std::string input;
-    std::cout << "Please enter your task here (type '0' to exit): \n";
+    std::string input1;
+    std::string input2;
+    int index2 = 0;
+    std::cout << "Please enter your task title here (type '0' to exit): \n";
     while (true)
     {
         std::cout << "> ";
-        std::getline(std::cin >> std::ws, input);
-        if (input == "0")
+        std::getline(std::cin >> std::ws, input1);
+        if (input1 == "0")
             break;
 
-        if (!isblank(input))
+        if (!isblank(input1))
         {
-            tasks.push_back({input});
-            std::cout << "Task: " << "'" << input << "'" << " Added!\n";
+            std::cout << "Please enter the priority (1=Low, 2=Med, 3=High)\n";
+            std::cout << "> ";
+            std::getline(std::cin >> std::ws, input2);
+
+            if (!isblank(input2) && tryParseInt(input2, index2) && index2 > 0 && index2 < 4)
+            {
+                tasks.push_back({input1, index2});
+                std::cout << "Task: " << "'" << input1 << "'" << " Added!\n";
+            }
+
+            else
+            {
+                std::cout << "Invalid input, please enter your task title again!\n";
+            }
         }
-        else if (isblank(input))
+        else if (isblank(input1))
         {
-            std::cout << "Please enter a valid input!";
+            std::cout << "Invalid input, please try again!\n";
             continue;
         }
     }
@@ -84,13 +98,28 @@ void add_task()
 
 void view_tasks()
 {
+    std::cout << "--------------YOUR TASKS--------------\n";
     {
-        for (int i = 0; i < tasks.size(); ++i)
+        for (size_t i = 0; i < tasks.size(); ++i)
         {
             if (!tasks[i].done)
-                std::cout << (i + 1) << ". " << tasks[i].name << " --- " << "has not complete.\n";
+            {
+                if (tasks[i].priority == 1)
+                    std::cout << (i + 1) << ". " << tasks[i].name << " --- " << "has not done yet --- " << "Priority: Low\n";
+                else if (tasks[i].priority == 2)
+                    std::cout << (i + 1) << ". " << tasks[i].name << " --- " << "has not done yet --- " << "Priority: Medium\n";
+                else if (tasks[i].priority == 3)
+                    std::cout << (i + 1) << ". " << tasks[i].name << " --- " << "has not done yet --- " << "Priority: High\n";
+            }
             else if (tasks[i].done)
-                std::cout << (i + 1) << ". " << tasks[i].name << " --- " << "completed.\n";
+            {
+                if (tasks[i].priority == 1)
+                    std::cout << (i + 1) << ". " << tasks[i].name << " --- " << "done --- " << "Priority: Low\n";
+                else if (tasks[i].priority == 2)
+                    std::cout << (i + 1) << ". " << tasks[i].name << " --- " << "done --- " << "Priority: Medium\n";
+                else if (tasks[i].priority == 3)
+                    std::cout << (i + 1) << ". " << tasks[i].name << " --- " << "done --- " << "Priority: High\n";
+            }
         }
     }
 }
