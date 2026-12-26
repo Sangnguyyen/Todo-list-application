@@ -20,7 +20,7 @@ void show_menu()
               << "2.View Tasks\n"
               << "3.Delete Task\n"
               << "4.Mark task as complete\n"
-              << "5.Havent Think about this yet\n"
+              << "5.Edit task\n"
               << "6.Exit\n"
               << "Choose an option: ";
 }
@@ -129,9 +129,10 @@ void delete_task()
     view_tasks();
     std::string input;
     int index = 0;
-    std::cout << "Enter task you want to delete (type '0' to exit): ";
+    std::cout << "Enter task you want to delete (type '0' to exit): \n";
     while (true)
     {
+        std::cout << "> ";
         std::getline(std::cin >> std::ws, input);
         if (tryParseInt(input, index))
         {
@@ -164,16 +165,16 @@ void mark_task()
     view_tasks();
     int index = 0;
     std::string input;
-    std::cout << "Enter task you want to mark as completed (type '0' to exit): ";
+    std::cout << "Enter task you want to mark as completed (type '0' to exit): \n";
     while (true)
     {
+        std::cout << "> ";
         std::getline(std::cin >> std::ws, input);
         if (tryParseInt(input, index))
         {
             if (index == 0)
                 break;
-
-            if (index > 0 && index <= tasks.size())
+            else if (index > 0 && index <= tasks.size())
             {
                 tasks[index - 1].done = true;
                 view_tasks();
@@ -192,6 +193,93 @@ void mark_task()
             std::cout << "Invalid input, please try again!\n";
         }
     }
+}
+
+void edit_task()
+{
+    view_tasks();
+    int index1 = 0;
+    int index2 = 0;
+    int index3 = 0;
+    std::string taskindex;
+    std::string newname;
+    std::string type;
+    std::string newpriority;
+    std::cout << "Enter task you want to edit (type '0' to exit): \n";
+    while (true)
+    {
+        std::cout << "> ";
+        std::getline(std::cin >> std::ws, taskindex);
+        if (tryParseInt(taskindex, index1))
+        {
+            if (index1 == 0)
+                break;
+            else if (index1 > 0 && index1 <= tasks.size())
+            {
+                std::cout << "Enter what you want to edit\n1.Task name\n2.Task priority\n> ";
+                std::getline(std::cin >> std::ws, type);
+                if (tryParseInt(type, index2))
+                {
+                    if (index2 > 0 && index2 <= 2 && index2 == 1)
+                    {
+                        std::cout << "Enter your new task title here: ";
+                        std::getline(std::cin >> std::ws, newname);
+                        tasks[index1 - 1].name = newname;
+                        view_tasks();
+                        std::cout << "Task number '" << index1 << "' has been edited into '" << newname << "'\n";
+                    }
+                    else if (index2 > 0 && index2 <= 2 && index2 == 2)
+                    {
+                        std::cout << "Enter your new task priority here (1=Low, 2=Med, 3=High): ";
+                        std::getline(std::cin >> std::ws, newpriority);
+                        if (tryParseInt(newpriority, index3))
+                        {
+                            if (index3 > 0 && index3 <= 3)
+                            {
+                                tasks[index1 - 1].priority = index3;
+                                view_tasks();
+                                if (index3 == 1)
+                                {
+                                    std::cout << "Task number '" << index1 << "' has been change into priority '" << "low" << "'\n";
+                                }
+                                else if (index3 = 2)
+                                {
+                                    std::cout << "Task number '" << index1 << "' has been change into priority '" << "medium" << "'\n";
+                                }
+                                else if (index3 = 3)
+                                {
+                                    std::cout << "Task number '" << index1 << "' has been change into priority '" << "high" << "'\n";
+                                }
+                            }
+                            else
+                                std::cout << "Invalid input1, please enter your input over again!\n";
+                        }
+                        else
+                        {
+                            std::cout << "Invalid input2, please enter your input over again!\n";
+                        }
+                    }
+                    else
+                    {
+                        std::cout << "Invalid input3, please enter your input over again!\n";
+                    }
+                }
+                else
+                {
+                    std::cout << "Invalid input4, please enter your input over again!\n"
+;               }
+            }
+            else
+            {
+                std::cout << "Invalid input5, please enter your input over again!\n";
+            }
+        }
+        else
+        {
+            std::cout << "Invalid input6, please enter your input over again!\n";
+        }
+    }
+
 }
 
 int main()
@@ -228,7 +316,28 @@ int main()
             }
             else if (index == 4)
             {
-                mark_task();
+                if (tasks.empty())
+                {
+                    std::cout << "No tasks yet\n";
+                    continue;
+                }
+                else if (allCompleted(tasks))
+                {
+                    std::cout << "All tasks has been marked as completed\n";
+                    continue;
+                }
+                else
+                    mark_task();
+            }
+            else if (index == 5)
+            {
+                if (tasks.empty())
+                {
+                    std::cout << "No tasks yet\n";
+                    continue;
+                }
+                else
+                    edit_task();
             }
             else if (index == 6)
             {
