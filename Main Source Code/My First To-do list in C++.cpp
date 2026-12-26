@@ -266,8 +266,8 @@ void edit_task()
                 }
                 else
                 {
-                    std::cout << "Invalid input4, please enter your input over again!\n"
-;               }
+                    std::cout << "Invalid input4, please enter your input over again!\n";
+                }
             }
             else
             {
@@ -279,7 +279,6 @@ void edit_task()
             std::cout << "Invalid input6, please enter your input over again!\n";
         }
     }
-
 }
 
 int main()
